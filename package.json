@@ -1,21 +1,28 @@
 {
-  "name": "albajawee-portfolio-next",
-  "version": "1.0.0",
+  "name": "albajawee.com",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/copy-icon.js",
-  "build": "next build",
-  "start": "next start",
-    "smoke": "node scripts/smoke-test.js"
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "smoke": "node scripts/smoke.mjs",
+    "test:terminal": "node scripts/terminal-test.mjs"
   },
   "dependencies": {
-    "next": "14.2.5",
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "http-server": "14.1.1",
-    "puppeteer": "22.13.1"
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "http-server": "^14.1.1",
+    "puppeteer": "^24.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.6.0"
   }
 }

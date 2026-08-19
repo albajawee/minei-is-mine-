@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0e14;
+  --color-panel: #10141c;
+  --color-panel-hover: #131826;
+  --color-chip: #151a24;
+  --color-border: #1c2230;
+  --color-border-hover: #2a3345;
+  --color-fg: #d7dce2;
+  --color-muted: #7d8590;
+  --color-term-green: #7fd962;
+  --color-term-amber: #ffb454;
+  --color-term-blue: #59c2ff;
+  --color-term-blue-bright: #8ad4ff;
+  --color-term-red: #f07178;
+
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", Consolas,
+    "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  ::selection {
+    background: #263145;
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-term-amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  section {
+    scroll-margin-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .cursor-blink {
+    animation: cursor-blink 1.06s steps(1) infinite;
+  }
+
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-blink {
+      animation: none;
+    }
+  }
+
+  /* Temporary highlight when the terminal jumps to a project card. */
+  .ring-flash {
+    box-shadow: 0 0 0 2px var(--color-term-green);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 100;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    color: var(--color-term-green);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
