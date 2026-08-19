@@ -9,3 +9,7 @@ dist/
 .DS_Store
 Thumbs.db
 /.trash/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
